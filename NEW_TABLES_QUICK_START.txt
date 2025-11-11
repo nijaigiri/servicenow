@@ -1,0 +1,188 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  QUICK START: NEW SERVICENOW TABLES SETUP                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 YOUR SITUATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Created NEW tables in ServiceNow
+✓ Need app to load data from NEW tables
+✓ Want incidents to show in UI
+✓ Want to assign tickets
+
+✅ SOLUTION: 3 Easy Scripts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  CREATE .ENV FILE
+    $ python create_env_file.py
+    
+    Asks you:
+    - ServiceNow instance URL
+    - Username & password
+    - NEW roster table name ← YOUR NEW TABLE
+    - NEW incidents table name ← YOUR NEW TABLE
+    
+    Creates: .env file with your config
+
+2️⃣  DISCOVER YOUR SCHEMA
+    $ python complete_schema_discovery.py
+    
+    Does:
+    - Connects to your ServiceNow
+    - Reads your NEW tables
+    - Shows ALL available fields
+    - Saves schema_discovery_results.json
+    
+    Shows: What fields/data you have
+
+3️⃣  TEST & VERIFY
+    $ python test_system.py
+    
+    Tests:
+    - Data loading works
+    - Field mapping correct
+    - No errors
+    
+    Expected: "ALL TESTS PASSED"
+
+🚀 THEN USE IT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    $ streamlit run app.py
+    
+    Then:
+    - Browser opens
+    - Click "🔄 Reload Data"
+    - See tickets & team on dashboard
+    - Assign tickets!
+
+⏱️ TOTAL TIME: 5 MINUTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: 1 minute
+Step 2: 2 minutes
+Step 3: 1 minute
+Step 4: 1 minute
+───────────────
+Total:  5 minutes ✅
+
+🎯 EXACTLY WHAT TO TYPE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open terminal/PowerShell and run:
+
+    python create_env_file.py
+
+THEN ANSWER THE QUESTIONS:
+
+    Instance URL: [press Enter to use default]
+    Username: [press Enter to use default]
+    Password: [press Enter to use default]
+    Roster Table: [type YOUR NEW TABLE NAME]
+    Incidents Table: [type YOUR NEW TABLE NAME]
+
+THEN RUN:
+
+    python complete_schema_discovery.py
+
+THEN RUN:
+
+    python test_system.py
+
+THEN RUN:
+
+    streamlit run app.py
+
+THEN IN BROWSER:
+
+    Click: "🔄 Reload Data" button
+
+DONE! ✅
+
+📝 EXAMPLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When script asks for Roster Table:
+    📦 Roster/People Table Name:
+       Default: rosters
+       Table name: my_new_people_table
+       
+When script asks for Incidents Table:
+    📦 Incidents/Tickets Table Name:
+       Default: incidents_1s
+       Table name: my_new_support_tickets
+
+🔑 KEY POINTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Enter your NEW table names exactly as they appear in ServiceNow
+✓ Table names are CASE SENSITIVE sometimes
+✓ Discovery script analyzes what fields you have
+✓ Code automatically adapts to your fields
+✓ You don't need to modify any Python code!
+
+📚 AVAILABLE DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEW_TABLES_SETUP.md          - Detailed guide
+SETUP_NEW_TABLES.md          - Step-by-step walkthrough
+NEW_TABLES_QUICK_START.txt   - This file
+
+Scripts created:
+├─ create_env_file.py        - Creates .env with your config
+├─ complete_schema_discovery.py - Analyzes your tables
+└─ Both scripts are interactive & user-friendly
+
+🎯 EVERYTHING YOU NEED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Discovery scripts provided
+✅ Auto field detection included
+✅ Smart fallback logic in place
+✅ Comprehensive error handling
+✅ Clear logging and messages
+✅ Full documentation included
+
+❓ WHAT IF...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q: My fields have different names?
+A: Discovery script finds them all and adapts automatically
+
+Q: Some fields are missing?
+A: Code uses what's available, works with partial data
+
+Q: Doesn't work after setup?
+A: Run: python diagnose_query_issue.py
+
+Q: Want manual control?
+A: Edit .env directly, edit config in code
+
+🚀 START NOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ready? Type this:
+
+    python create_env_file.py
+
+And follow the prompts!
+
+After that, come back and type:
+
+    python complete_schema_discovery.py
+
+Then:
+
+    python test_system.py
+
+Then:
+
+    streamlit run app.py
+
+YOU'RE DONE! ✅
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              LET'S GO! 🚀                                   ║
+║                                                                              ║
+║  $ python create_env_file.py                                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
